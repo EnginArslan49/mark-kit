@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://github.com/EnginArslan49/mark-kit/blob/master/images/favicon.png" alt="Mark Kit Favicon" width="20%">
+<img src="images/banner.svg" alt="Mark Kit Favicon" width="90%">
 
 **Markdown metnini yapıştırın, anında ön izleyin, HTML olarak kopyalayın.**
 
@@ -46,6 +46,7 @@ mark-kit/
 │   ├── 003-Nasıl Kullanılır.png
 │   ├── 004-Dil ve Tema Desteği.png
 ├── images/
+│   ├── banner.svg
 │   ├── favicon.png
 │   └── og-image.png
 ├── index.html

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://github.com/EnginArslan49/mark-kit/blob/master/images/favicon.png" alt="Mark Kit Favicon" width="100%">
+<img src="https://github.com/EnginArslan49/mark-kit/blob/master/images/favicon.png" alt="Mark Kit Favicon" width="20%">
 
 **Markdown metnini yapıştırın, anında ön izleyin, HTML olarak kopyalayın.**
 

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<!-- Arama motoru ve sosyal medya paylaşım bilgileri -->
+<title>Mark Kit: Canlı Markdown Ön İzleme ve HTML Dönüştürücü</title>
+<meta name="description" content="Markdown metninizi yapıştırın, anında ön izleyin ve HTML olarak kopyalayın. Ücretsiz, üyeliksiz, çok dilli Markdown düzenleyici.">
+<meta name="keywords" content="markdown ön izleme, markdown editör, markdown html dönüştürücü, README düzenleyici, markdown preview">
+<meta name="author" content="Engin ARSLAN">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://enginarslan49.github.io/mark-kit/">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mark Kit">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:title" content="Mark Kit: Canlı Markdown Ön İzleme ve HTML Dönüştürücü">
+<meta property="og:description" content="Markdown metninizi yapıştırın, anında ön izleyin ve HTML olarak kopyalayın. Ücretsiz, üyeliksiz, çok dilli Markdown düzenleyici.">
+<meta property="og:url" content="https://enginarslan49.github.io/mark-kit/">
+<meta property="og:image" content="https://enginarslan49.github.io/mark-kit/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mark Kit canlı Markdown ön izleme">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mark Kit: Canlı Markdown Ön İzleme ve HTML Dönüştürücü">
+<meta name="twitter:description" content="Markdown metninizi yapıştırın, anında ön izleyin ve HTML olarak kopyalayın. Ücretsiz, üyeliksiz, çok dilli Markdown düzenleyici.">
+<meta name="twitter:image" content="https://enginarslan49.github.io/mark-kit/images/og-image.png">
+
+<!-- Yapılandırılmış veri -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mark Kit", "url": "https://enginarslan49.github.io/mark-kit/", "description": "Markdown metninizi yapıştırın, anında ön izleyin ve HTML olarak kopyalayın. Ücretsiz, üyeliksiz, Türkçe ve İngilizce Markdown düzenleyici.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "inLanguage": ["tr", "en", "es", "fr"], "author": {"@type": "Person", "name": "Engin ARSLAN","sameAs":["https://github.com/EnginArslan49?tab=repositories","https://www.instagram.com/49engn04","https://www.youtube.com/@ramkafe","https://www.linkedin.com/in/engin-arslan-49e04/"]}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}</script>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+
+/* Renk ve boşluk değişkenleri (açık ve koyu tema) */
+:root{--bg:#f3f6fe;--bg2:#f9fafd;--grid:#dbe4f7;--card:#fff;--ink:#14213a;--mute:#56637c;--line:#d7dfef;--acc:#2450c8;--on:#fff;--code:#f6f8fd;--px:16px;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17233d;--bg2:#0f1729;--grid:#263552;--card:#111b30;--ink:#e7ecf7;--mute:#9eabc6;--line:#2a3957;--acc:#8aabff;--on:#0d1528;--code:#0e172a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#17233d;--bg2:#0f1729;--grid:#263552;--card:#111b30;--ink:#e7ecf7;--mute:#9eabc6;--line:#2a3957;--acc:#8aabff;--on:#0d1528;--code:#0e172a;color-scheme:dark}
+@media(min-width:900px){:root{--px:56px}}
+
+/* Temel stiller ve kareli arka plan */
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;color:var(--ink);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif;background-color:var(--bg2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--bg),var(--bg2) 700px);background-size:48px 48px,48px 48px,100% 100%}
+a{color:var(--acc)}
+header,.hero,.app,.cards,
+/* Alt bilgi ve sosyal medya */
+footer{margin:0 var(--px)}
+
+/* Üst menü ve düğmeler */
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:18px 0}
+.logo{display:flex;align-items:center;gap:10px;margin-right:auto;font-weight:700;font-size:20px}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--acc);color:var(--on);font-size:16px}
+button,.btn{display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 13px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover,.social a:hover{border-color:var(--acc);color:var(--acc)}
+.primary,.primary:hover{background:var(--acc);border-color:var(--acc);color:var(--on)}
+
+/* Başlık alanı */
+.hero{padding:28px 0 24px}
+h1{margin:0;font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.2}
+.hero p{margin:8px 0 0;color:var(--mute)}
+
+/* Düzenleyici ve ön izleme paneli */
+.app{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 20px 50px -30px #0a1a4a66}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px;border-bottom:1px solid var(--line)}
+.bar>span{margin-left:auto;color:var(--mute);font-size:14px}
+main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);height:68vh;min-height:420px}
+.pane{display:flex;flex-direction:column;min-width:0;min-height:0}
+.pane+.pane{border-left:1px solid var(--line)}
+h2.tab{margin:0;padding:8px 18px;font-size:13px;color:var(--mute);border-bottom:1px solid var(--line)}
+textarea{flex:1;width:100%;border:0;background:var(--code);color:var(--ink);font:14px/1.7 "IBM Plex Mono",monospace;padding:18px;resize:none}
+#out{flex:1;overflow:auto;padding:8px 24px;overflow-wrap:anywhere}
+#out pre,#out code{background:var(--code);font:14px "IBM Plex Mono",monospace}
+#out pre{padding:12px;overflow:auto}
+#out blockquote{margin:12px 0;padding-left:14px;border-left:3px solid var(--acc);color:var(--mute)}
+#out table{display:block;overflow:auto;border-collapse:collapse}#out th,#out td{border:1px solid var(--line);padding:5px 14px}
+#out img{max-width:100%}
+
+/* Bilgi kartları */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;padding:40px 0}
+.cards article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.cards h2{font-size:1.05rem;margin:0}.cards p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.cards svg{color:var(--acc)}
+footer{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:20px 0}
+.social{display:flex;gap:10px}
+.social a{display:grid;place-items:center;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-size:18px}
+
+/* Küçük ekran düzeni */
+@media(max-width:899px){.gh{display:none}}
+@media(max-width:760px){main{grid-template-columns:1fr;grid-template-rows:none;height:auto}.pane{height:45vh}.pane+.pane{border-left:0;border-top:1px solid var(--line);height:auto;min-height:300px}}
+
+/* Dil seçimi, kullanım adımları ve onay penceresi */
+[hidden]{display:none!important}
+.select{gap:8px}
+select{border:0;background:var(--card);color:inherit;font:inherit;cursor:pointer}
+.guide{margin:40px var(--px) 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 24px}
+.guide h2{margin:0;font-size:1.25rem}
+.guide ol{margin:12px 0 0;padding-left:20px}
+dialog{max-width:420px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:22px}
+dialog::backdrop{background:#0009}
+dialog div{display:flex;justify-content:flex-end;gap:10px}
+</style>
+</head>
+<body>
+<!-- Üst menü: logo, dil, tema ve depo bağlantısı -->
+<header>
+  <div class="logo"><b>M↓</b>Mark Kit</div>
+  <label class="btn select"><i class="fa-solid fa-globe" aria-hidden="true"></i>
+    <select id="lang" aria-label="Language">
+      <option value="0">Türkçe</option>
+      <option value="1">English</option>
+      <option value="2">Español</option>
+      <option value="3">Français</option>
+    </select>
+  </label>
+  <button type="button" id="theme"></button>
+  <a class="btn gh" href="https://github.com/EnginArslan49/mark-kit" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i><span data-i18n="github"></span></a>
+</header>
+
+<!-- Başlık alanı -->
+<div class="hero">
+  <h1 data-i18n="h">Canlı Markdown ön izleme</h1>
+  <p data-i18n="intro"></p>
+</div>
+
+<!-- Düzenleyici ve ön izleme -->
+<div class="app">
+  <div class="bar">
+    <button type="button" id="open"><i class="fa-solid fa-folder-open" aria-hidden="true"></i><span data-i18n="open"></span></button>
+    <button type="button" id="sample"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span data-i18n="sample"></span></button>
+    <button type="button" id="clear"><i class="fa-solid fa-trash-can" aria-hidden="true"></i><span data-i18n="clear"></span></button>
+    <button type="button" id="copy" class="primary"><i class="fa-solid fa-copy" aria-hidden="true"></i><span data-i18n="copy"></span></button>
+    <span id="count" aria-live="polite"></span>
+    <input id="file" type="file" accept=".md,.markdown,.txt" hidden>
+  </div>
+  <main>
+    <div class="pane">
+      <h2 class="tab">Markdown</h2>
+      <textarea id="src" spellcheck="false" autocomplete="off"></textarea>
+    </div>
+    <div class="pane">
+      <h2 class="tab" data-i18n="view"></h2>
+      <article id="out"></article>
+    </div>
+  </main>
+</div>
+
+<!-- Kullanım adımları -->
+<section class="guide">
+  <h2 data-i18n="how">Nasıl kullanılır?</h2>
+  <ol>
+    <li data-i18n="step1"></li>
+    <li data-i18n="step2"></li>
+    <li data-i18n="step3"></li>
+  </ol>
+</section>
+
+<!-- Özellik kartları -->
+<section class="cards">
+    <article><i class="fa-solid fa-bolt" aria-hidden="true"></i><h2 data-i18n="c1"></h2><p data-i18n="p1"></p></article>
+    <article><i class="fa-solid fa-code" aria-hidden="true"></i><h2 data-i18n="c2"></h2><p data-i18n="p2"></p></article>
+    <article><i class="fa-solid fa-lock" aria-hidden="true"></i><h2 data-i18n="c3"></h2><p data-i18n="p3"></p></article>
+</section>
+
+<!-- Geliştirici ve sosyal medya bağlantıları -->
+<footer>
+  <span><span data-i18n="dev">Geliştirici</span>: Engin ARSLAN</span>
+  <nav class="social">
+    <a href="https://github.com/EnginArslan49?tab=repositories" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener me"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+    <a href="mailto:arslanengin3175@mail.com" aria-label="E-posta" title="E-posta" target="_blank" rel="noopener me"><i class="fa-solid fa-envelope" aria-hidden="true"></i></a>
+    <a href="https://www.instagram.com/49engn04" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener me"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+    <a href="https://www.youtube.com/@ramkafe" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener me"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+    <a href="https://www.linkedin.com/in/engin-arslan-49e04/" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener me"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+  </nav>
+</footer>
+
+<!-- Örnek yükleme onayı -->
+<dialog id="ask">
+  <p data-i18n="ask"></p>
+  <form method="dialog">
+    <div>
+      <button value="no" data-i18n="cancel"></button>
+      <button value="yes" class="primary" data-i18n="confirm"></button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Kütüphaneler: Markdown dönüştürme, HTML temizleme ve ikonlar -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/solid.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/brands.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/js/fontawesome.min.js"></script>
+
+<script>
+// Arayüz çevirileri tanımlandı. Sıra: Türkçe, İngilizce, İspanyolca, Fransızca
+const TEXT = {
+  title: ["Canlı Markdown Ön İzleme", "Live Markdown Preview", "Vista previa de Markdown", "Aperçu Markdown en direct"],
+  h: ["Markdown’ınızı anında görün", "See your Markdown instantly", "Vea su Markdown al instante", "Visualisez votre Markdown instantanément"],
+  intro: ["Yazın veya yapıştırın, ön izleyin, HTML olarak kopyalayın.", "Type or paste, preview, then copy as HTML.", "Escriba o pegue, revise y copie como HTML.", "Saisissez ou collez, vérifiez, puis copiez en HTML."],
+  open: ["Dosya aç", "Open file", "Abrir archivo", "Ouvrir un fichier"],
+  sample: ["Örnek yükle", "Load example", "Cargar ejemplo", "Charger un exemple"],
+  clear: ["Temizle", "Clear", "Borrar", "Effacer"],
+  sure: ["Silmek için tekrar basın", "Press again to clear", "Pulse otra vez para borrar", "Cliquez à nouveau pour effacer"],
+  copy: ["HTML’i kopyala", "Copy HTML", "Copiar HTML", "Copier le HTML"],
+  copied: ["HTML kopyalandı", "HTML copied", "HTML copiado", "HTML copié"],
+  fail: ["Kopyalanamadı", "Could not copy", "No se pudo copiar", "Échec de la copie"],
+  view: ["Ön izleme", "Preview", "Vista previa", "Aperçu"],
+  place: ["Markdown metninizi buraya yapıştırın…", "Paste your Markdown here…", "Pegue aquí su Markdown…", "Collez votre Markdown ici…"],
+  empty: ["Ön izleme burada görünecek.", "The preview will appear here.", "La vista previa aparecerá aquí.", "L’aperçu apparaîtra ici."],
+  words: ["kelime", "words", "palabras", "mots"],
+  chars: ["karakter", "characters", "caracteres", "caractères"],
+  dark: ["Koyu tema", "Dark theme", "Tema oscuro", "Thème sombre"],
+  light: ["Açık tema", "Light theme", "Tema claro", "Thème clair"],
+  github: ["GitHub’da Gör", "View on GitHub", "Ver en GitHub", "Voir sur GitHub"],
+  how: ["Nasıl kullanılır?", "How to use it", "¿Cómo se usa?", "Comment l’utiliser ?"],
+  step1: ["Markdown metninizi yapıştırın veya bir .md dosyası açın.", "Paste your Markdown or open a .md file.", "Pegue su Markdown o abra un archivo .md.", "Collez votre Markdown ou ouvrez un fichier .md."],
+  step2: ["Sonucu ön izleme panelinde kontrol edin.", "Check the result in the preview panel.", "Revise el resultado en la vista previa.", "Vérifiez le résultat dans l’aperçu."],
+  step3: ["“HTML’i kopyala” ile çıktıyı alın.", "Get the output with “Copy HTML”.", "Obtenga el resultado con «Copiar HTML».", "Récupérez le résultat avec « Copier le HTML »."],
+  c1: ["Canlı ön izleme", "Live preview", "Vista en directo", "Aperçu en direct"],
+  p1: ["README, blog yazısı ve notlarınızın sonucunu yazarken görün.", "See your README files, posts and notes as you type.", "Vea sus README, artículos y notas mientras escribe.", "Voyez vos README, articles et notes pendant la saisie."],
+  c2: ["HTML’e dönüştürme", "Convert to HTML", "Conversión a HTML", "Conversion en HTML"],
+  p2: ["Başlık, tablo ve kod bloklarını tek tıkla HTML olarak alın.", "Turn headings, tables and code into HTML in one click.", "Convierta títulos, tablas y código en HTML con un clic.", "Convertissez titres, tableaux et code en HTML en un clic."],
+  c3: ["Tarayıcınızda çalışır", "Runs in your browser", "Funciona en su navegador", "Fonctionne dans votre navigateur"],
+  p3: ["Dönüştürme cihazınızda yapılır; sayfa yenilenince metin silinir.", "Conversion happens on your device; reloading clears the text.", "La conversión se hace en su dispositivo; al recargar se borra el texto.", "La conversion se fait sur votre appareil ; le texte est effacé au rechargement."],
+  dev: ["Geliştirici", "Developer", "Desarrollador", "Développeur"],
+  ask: ["Mevcut içeriğiniz silinip örnek metin yüklenecek. Devam edilsin mi?", "Your current content will be deleted and replaced with the example. Continue?", "Su contenido actual se borrará y se cargará el ejemplo. ¿Continuar?", "Votre contenu actuel sera supprimé et remplacé par l’exemple. Continuer ?"],
+  cancel: ["Vazgeç", "Cancel", "Cancelar", "Annuler"],
+  confirm: ["Sil ve yükle", "Replace", "Reemplazar", "Remplacer"],
+  hello: ["Merhaba, ben Engin ARSLAN", "Hi, I am Engin ARSLAN", "Hola, soy Engin ARSLAN", "Bonjour, je suis Engin ARSLAN"],
+  about: ["**Mark Kit** projesinin geliştiricisiyim. Markdown yazmayı hızlı ve anlaşılır hale getirmek için bu aracı hazırladım.", "I am the developer of **Mark Kit**. I built this tool to make writing Markdown quick and clear.", "Soy el desarrollador de **Mark Kit**. Creé esta herramienta para escribir Markdown de forma rápida y clara.", "Je suis le développeur de **Mark Kit**. J’ai créé cet outil pour écrire en Markdown simplement et rapidement."],
+  find: ["Bana ulaşın", "Find me", "Contacto", "Me contacter"],
+};
+const CODES = ["tr", "en", "es", "fr"];
+
+// Sık kullanılan öğeler seçildi
+const $ = (id) => document.getElementById(id);
+const root = document.documentElement;
+const src = $("src");
+const out = $("out");
+const copyButton = $("copy");
+const clearButton = $("clear");
+let lang = 0;
+let clearTimer = null;
+
+// Yalnızca dil ve tema tercihi saklandı; metin içeriği kaydedilmedi
+const load = (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+const save = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
+
+const t = (key) => TEXT[key][lang];
+const label = (button, key) => { button.querySelector("span").textContent = t(key); };
+const isDark = () => root.dataset.theme
+  ? root.dataset.theme === "dark"
+  : matchMedia("(prefers-color-scheme: dark)").matches;
+
+// Markdown, güvenli HTML'e dönüştürüldü ve sayaç güncellendi
+function render() {
+  const value = src.value;
+  const filled = value.trim() !== "";
+  const ready = Boolean(window.marked && window.DOMPurify);
+
+  if (!filled) out.textContent = t("empty");
+  else if (ready) out.innerHTML = DOMPurify.sanitize(marked.parse(value), { FORBID_TAGS: ["style", "form"] });
+  else out.textContent = value;
+
+  // İçerik yokken kopyalama düğmesi gizlendi
+  copyButton.hidden = !(filled && ready);
+  const words = filled ? value.trim().split(/\s+/).length : 0;
+  $("count").textContent = `${words} ${t("words")}, ${value.length} ${t("chars")}`;
+}
+
+// Tema düğmesinin ikonu ve yazısı güncellendi
+function renderTheme() {
+  const dark = isDark();
+  $("theme").innerHTML =
+    `<i class="fa-solid fa-${dark ? "sun" : "moon"}" aria-hidden="true"></i><span>${t(dark ? "light" : "dark")}</span>`;
+}
+
+// Seçilen dil tüm arayüze uygulandı
+function translate() {
+  root.lang = CODES[lang];
+  document.title = "Mark Kit: " + t("title");
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  src.placeholder = t("place");
+  src.setAttribute("aria-label", t("place"));
+  renderTheme();
+  render();
+}
+
+// Geliştiriciyi tanıtan örnek metin oluşturuldu
+const sampleText = () => `# ${t("hello")}
+
+${t("about")}
+
+## ${t("find")}
+
+- [GitHub](https://github.com/EnginArslan49?tab=repositories)
+- [LinkedIn](https://www.linkedin.com/in/engin-arslan-49e04/)
+- [YouTube](https://www.youtube.com/@ramkafe)
+- [Instagram](https://www.instagram.com/49engn04)
+- [arslanengin3175@mail.com](mailto:arslanengin3175@mail.com)
+
+> ${t("intro")}
+
+| Mark Kit | |
+|---|---|
+| ${t("dev")} | Engin ARSLAN |
+
+\`\`\`js
+const project = { name: "Mark Kit", developer: "Engin ARSLAN" };
+\`\`\`
+`;
+
+// Metin alanının içeriği değiştirildi
+function setContent(value) {
+  src.value = value;
+  render();
+}
+
+// Olaylar bağlandı
+src.addEventListener("input", render);
+$("open").addEventListener("click", () => $("file").click());
+$("file").addEventListener("change", async (event) => {
+  const file = event.target.files[0];
+  if (file) setContent(await file.text());
+  event.target.value = "";
+});
+
+// Mevcut içerik varsa örnek yüklenmeden önce onay istendi
+$("sample").addEventListener("click", () => {
+  if (!src.value.trim()) return setContent(sampleText());
+  $("ask").returnValue = "no";
+  $("ask").showModal();
+});
+$("ask").addEventListener("close", () => {
+  if ($("ask").returnValue === "yes") setContent(sampleText());
+});
+
+// İçerik, ikinci tıklamayla temizlendi
+clearButton.addEventListener("click", () => {
+  if (clearTimer) {
+    clearTimeout(clearTimer);
+    clearTimer = null;
+    setContent("");
+    label(clearButton, "clear");
+    return;
+  }
+  label(clearButton, "sure");
+  clearTimer = setTimeout(() => { clearTimer = null; label(clearButton, "clear"); }, 3000);
+});
+
+// Oluşturulan HTML panoya kopyalandı
+copyButton.addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(out.innerHTML);
+    label(copyButton, "copied");
+  } catch (e) {
+    label(copyButton, "fail");
+  }
+  setTimeout(() => label(copyButton, "copy"), 2000);
+});
+
+$("theme").addEventListener("click", () => {
+  root.dataset.theme = isDark() ? "light" : "dark";
+  save("theme", root.dataset.theme);
+  renderTheme();
+});
+$("lang").addEventListener("change", (event) => {
+  lang = Number(event.target.value);
+  save("lang", CODES[lang]);
+  translate();
+});
+
+// Sayfa her açılışta boş içerikle başlatıldı
+const theme = load("theme");
+if (theme) root.dataset.theme = theme;
+lang = Math.max(0, CODES.indexOf(load("lang")));
+$("lang").value = String(lang);
+src.value = "";
+window.addEventListener("pageshow", () => setContent(""));
+translate();
+</script>
+</body>
+</html>

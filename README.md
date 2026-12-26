@@ -40,12 +40,15 @@ Ardından tarayıcıda `http://localhost:8000` adresi açılır. Derleme adımı
 
 ```text
 mark-kit/
+├── arayuz-gorselleri/
+│   ├── 001-Türkçe ve Aydınlık Tema.png
+│   ├── 002-Türkçe ve Koyu Tema.png
+│   ├── 003-Nasıl Kullanılır.png
+│   ├── 004-Dil ve Tema Desteği.png
 ├── images/
-│   ├── banner.svg
 │   ├── favicon.png
 │   └── og-image.png
 ├── index.html
-├── sitemap.xml
 └── README.md
 ```
 

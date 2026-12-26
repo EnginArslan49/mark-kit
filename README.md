@@ -22,6 +22,10 @@
 | 🌓 Açık ve koyu tema | Sistem tercihine uyulur, elle de değiştirilebilir. |
 | 🔒 Gizlilik | Metin tarayıcıda işlenir ve kaydedilmez. |
 
+## Arayüz
+
+<img src="https://github.com/EnginArslan49/mark-kit/blob/master/arayuz-gorselleri/001-T%C3%BCrk%C3%A7e%20ve%20Ayd%C4%B1nl%C4%B1k%20Tema.png" alt="Mark Kit: canlı Markdown ön izleme" width="100%">
+
 ## 🚀 Başlangıç
 
 ```bash
@@ -44,10 +48,6 @@ mark-kit/
 ├── sitemap.xml
 └── README.md
 ```
-
-## 🛠️ Kullanılanlar
-
-[Marked](https://github.com/markedjs/marked) · [DOMPurify](https://github.com/cure53/DOMPurify) · [Font Awesome](https://fontawesome.com) · [IBM Plex](https://github.com/IBM/plex)
 
 ## 🌐 English
 
